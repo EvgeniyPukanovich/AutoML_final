@@ -1,0 +1,60 @@
+[2026-01-15T19:12:43.333+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T19:06:57.561816+00:00 [queued]>
+[2026-01-15T19:12:43.343+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T19:06:57.561816+00:00 [queued]>
+[2026-01-15T19:12:43.344+0000] {taskinstance.py:1359} INFO - Starting attempt 2 of 2
+[2026-01-15T19:12:43.360+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): trigger_retraining> on 2026-01-15 19:06:57.561816+00:00
+[2026-01-15T19:12:43.367+0000] {standard_task_runner.py:57} INFO - Started process 173 to run task
+[2026-01-15T19:12:43.371+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'diamonds_drift_pipeline_v2', 'trigger_retraining', 'manual__2026-01-15T19:06:57.561816+00:00', '--job-id', '39', '--raw', '--subdir', 'DAGS_FOLDER/ml_pippeline_dag.py', '--cfg-path', '/tmp/tmpx2j_essm']
+[2026-01-15T19:12:43.375+0000] {standard_task_runner.py:85} INFO - Job 39: Subtask trigger_retraining
+[2026-01-15T19:12:43.427+0000] {task_command.py:415} INFO - Running <TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T19:06:57.561816+00:00 [running]> on host 962c23bbd705
+[2026-01-15T19:12:43.526+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='diamonds_drift_pipeline_v2' AIRFLOW_CTX_TASK_ID='trigger_retraining' AIRFLOW_CTX_EXECUTION_DATE='2026-01-15T19:06:57.561816+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-15T19:06:57.561816+00:00'
+[2026-01-15T19:12:43.528+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-15T19:12:43.528+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'python /opt/***/scripts/train_automl.py']
+[2026-01-15T19:12:43.544+0000] {subprocess.py:86} INFO - Output:
+[2026-01-15T19:12:47.646+0000] {subprocess.py:93} INFO - 2026/01/15 19:12:47 INFO mlflow.tracking.fluent: Experiment with name 'diamonds_price_automl' does not exist. Creating a new experiment.
+[2026-01-15T19:12:53.216+0000] {subprocess.py:93} INFO - Загрузка данных...
+[2026-01-15T19:12:53.217+0000] {subprocess.py:93} INFO - Инициализация PyCaret (Regression setup)...
+[2026-01-15T19:12:53.217+0000] {subprocess.py:93} INFO - Обучение...
+[2026-01-15T19:13:19.049+0000] {subprocess.py:93} INFO - Processing:   0%|          | 0/17 [00:00<?, ?it/s]Processing:  29%|██▉       | 5/17 [00:01<00:02,  4.31it/s]Processing:  41%|████      | 7/17 [00:01<00:02,  4.77it/s]Processing:  53%|█████▎    | 9/17 [00:02<00:02,  3.65it/s]Processing:  65%|██████▍   | 11/17 [00:02<00:01,  4.55it/s]Processing:  76%|███████▋  | 13/17 [00:11<00:06,  1.63s/it]Processing:  88%|████████▊ | 15/17 [00:11<00:02,  1.15s/it]Processing: 100%|██████████| 17/17 [00:16<00:00,  1.55s/it]                                                           2026/01/15 19:13:19 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+[2026-01-15T19:13:19.050+0000] {subprocess.py:93} INFO - The git executable must be specified in one of the following ways:
+[2026-01-15T19:13:19.050+0000] {subprocess.py:93} INFO -     - be included in your $PATH
+[2026-01-15T19:13:19.050+0000] {subprocess.py:93} INFO -     - be set via $GIT_PYTHON_GIT_EXECUTABLE
+[2026-01-15T19:13:19.050+0000] {subprocess.py:93} INFO -     - explicitly set via git.refresh(<full-path-to-git-executable>)
+[2026-01-15T19:13:19.051+0000] {subprocess.py:93} INFO - 
+[2026-01-15T19:13:19.051+0000] {subprocess.py:93} INFO - All git commands will error until this is rectified.
+[2026-01-15T19:13:19.051+0000] {subprocess.py:93} INFO - 
+[2026-01-15T19:13:19.051+0000] {subprocess.py:93} INFO - This initial message can be silenced or aggravated in the future by setting the
+[2026-01-15T19:13:19.052+0000] {subprocess.py:93} INFO - $GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+[2026-01-15T19:13:19.052+0000] {subprocess.py:93} INFO -     - quiet|q|silence|s|silent|none|n|0: for no message or exception
+[2026-01-15T19:13:19.052+0000] {subprocess.py:93} INFO -     - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+[2026-01-15T19:13:19.052+0000] {subprocess.py:93} INFO -     - error|e|exception|raise|r|2: for a raised exception
+[2026-01-15T19:13:19.053+0000] {subprocess.py:93} INFO - 
+[2026-01-15T19:13:19.053+0000] {subprocess.py:93} INFO - Example:
+[2026-01-15T19:13:19.053+0000] {subprocess.py:93} INFO -     export GIT_PYTHON_REFRESH=quiet
+[2026-01-15T19:13:19.053+0000] {subprocess.py:93} INFO - 
+[2026-01-15T19:13:27.267+0000] {subprocess.py:93} INFO -                            Model       MAE           MSE       RMSE      R2  \
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - gbr  Gradient Boosting Regressor  411.2114  5.627264e+05   749.8986  0.9646
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - dt       Decision Tree Regressor  386.7924  6.227324e+05   789.1310  0.9608
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - lr             Linear Regression  742.3459  1.285404e+06  1133.7149  0.9191
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - 
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO -       RMSLE    MAPE  TT (Sec)
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - gbr  0.2315  0.1299    3.0867
+[2026-01-15T19:13:27.268+0000] {subprocess.py:93} INFO - dt   0.1331  0.0926    0.3833
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - lr   0.5800  0.3921    0.2633
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - Best Model Metrics: R2=0.9646, RMSE=749.8986
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - Логирование и регистрация в MLflow...
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - CRITICAL ERROR: API request to endpoint /api/2.0/preview/mlflow/registered-models/create failed with error code 404 != 200. Response body: '<!doctype html>
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - <html lang=en>
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - <title>404 Not Found</title>
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - <h1>Not Found</h1>
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - <p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>
+[2026-01-15T19:13:27.269+0000] {subprocess.py:93} INFO - '
+[2026-01-15T19:13:28.378+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-01-15T19:13:28.391+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-01-15T19:13:28.395+0000] {taskinstance.py:1398} INFO - Marking task as FAILED. dag_id=diamonds_drift_pipeline_v2, task_id=trigger_retraining, execution_date=20260115T190657, start_date=20260115T191243, end_date=20260115T191328
+[2026-01-15T19:13:28.412+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 39 for task trigger_retraining (Bash command failed. The command returned a non-zero exit code 1.; 173)
+[2026-01-15T19:13:28.444+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-01-15T19:13:28.466+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,28 @@
+[2026-01-15T18:40:22.117+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.check_data_drift manual__2026-01-15T18:40:19.620392+00:00 [queued]>
+[2026-01-15T18:40:22.129+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.check_data_drift manual__2026-01-15T18:40:19.620392+00:00 [queued]>
+[2026-01-15T18:40:22.129+0000] {taskinstance.py:1359} INFO - Starting attempt 1 of 2
+[2026-01-15T18:40:22.151+0000] {taskinstance.py:1380} INFO - Executing <Task(BranchPythonOperator): check_data_drift> on 2026-01-15 18:40:19.620392+00:00
+[2026-01-15T18:40:22.160+0000] {standard_task_runner.py:57} INFO - Started process 179 to run task
+[2026-01-15T18:40:22.164+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'diamonds_drift_pipeline_v2', 'check_data_drift', 'manual__2026-01-15T18:40:19.620392+00:00', '--job-id', '11', '--raw', '--subdir', 'DAGS_FOLDER/ml_pippeline_dag.py', '--cfg-path', '/tmp/tmp5zb9s7n4']
+[2026-01-15T18:40:22.168+0000] {standard_task_runner.py:85} INFO - Job 11: Subtask check_data_drift
+[2026-01-15T18:40:22.225+0000] {task_command.py:415} INFO - Running <TaskInstance: diamonds_drift_pipeline_v2.check_data_drift manual__2026-01-15T18:40:19.620392+00:00 [running]> on host c5ac4bf6cbd2
+[2026-01-15T18:40:22.324+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='diamonds_drift_pipeline_v2' AIRFLOW_CTX_TASK_ID='check_data_drift' AIRFLOW_CTX_EXECUTION_DATE='2026-01-15T18:40:19.620392+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-15T18:40:19.620392+00:00'
+[2026-01-15T18:40:22.328+0000] {logging_mixin.py:151} INFO - Loading data for drift check...
+[2026-01-15T18:40:23.208+0000] {font_manager.py:1624} INFO - generated new fontManager
+[2026-01-15T18:40:24.416+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 226, in execute
+    branch = super().execute(context)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/ml_pippeline_dag.py", line 48, in check_drift_logic
+    data = get_data('diamonds', verbose=False)
+  File "/home/airflow/.local/lib/python3.8/site-packages/pycaret/datasets.py", line 132, in get_data
+    raise ValueError("Data could not be read. Please check your inputs...")
+ValueError: Data could not be read. Please check your inputs...
+[2026-01-15T18:40:24.434+0000] {taskinstance.py:1398} INFO - Marking task as UP_FOR_RETRY. dag_id=diamonds_drift_pipeline_v2, task_id=check_data_drift, execution_date=20260115T184019, start_date=20260115T184022, end_date=20260115T184024
+[2026-01-15T18:40:24.451+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 11 for task check_data_drift (Data could not be read. Please check your inputs...; 179)
+[2026-01-15T18:40:24.508+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-01-15T18:40:24.544+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check

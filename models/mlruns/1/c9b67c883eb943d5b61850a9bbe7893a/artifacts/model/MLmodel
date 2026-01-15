@@ -1,0 +1,17 @@
+run_id: c9b67c883eb943d5b61850a9bbe7893a
+artifact_path: model
+utc_time_created: '2026-01-15 19:13:41.379991'
+flavors:
+  python_function:
+    model_path: model.pkl
+    predict_fn: predict
+    loader_module: mlflow.sklearn
+    python_version: 3.8.18
+    env: conda.yaml
+  sklearn:
+    pickled_model: model.pkl
+    sklearn_version: 1.2.2
+    serialization_format: cloudpickle
+    code: null
+model_uuid: 257cfaf9daa64b5181e830ccfb5764ea
+mlflow_version: 1.30.1

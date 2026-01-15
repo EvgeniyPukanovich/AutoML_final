@@ -1,0 +1,40 @@
+[2026-01-15T18:48:02.000+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T18:42:52.043822+00:00 [queued]>
+[2026-01-15T18:48:02.016+0000] {taskinstance.py:1157} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T18:42:52.043822+00:00 [queued]>
+[2026-01-15T18:48:02.017+0000] {taskinstance.py:1359} INFO - Starting attempt 2 of 2
+[2026-01-15T18:48:02.034+0000] {taskinstance.py:1380} INFO - Executing <Task(BashOperator): trigger_retraining> on 2026-01-15 18:42:52.043822+00:00
+[2026-01-15T18:48:02.042+0000] {standard_task_runner.py:57} INFO - Started process 321 to run task
+[2026-01-15T18:48:02.046+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'diamonds_drift_pipeline_v2', 'trigger_retraining', 'manual__2026-01-15T18:42:52.043822+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/ml_pippeline_dag.py', '--cfg-path', '/tmp/tmpdiqrzolk']
+[2026-01-15T18:48:02.048+0000] {standard_task_runner.py:85} INFO - Job 16: Subtask trigger_retraining
+[2026-01-15T18:48:02.107+0000] {task_command.py:415} INFO - Running <TaskInstance: diamonds_drift_pipeline_v2.trigger_retraining manual__2026-01-15T18:42:52.043822+00:00 [running]> on host c5ac4bf6cbd2
+[2026-01-15T18:48:02.202+0000] {taskinstance.py:1660} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='diamonds_drift_pipeline_v2' AIRFLOW_CTX_TASK_ID='trigger_retraining' AIRFLOW_CTX_EXECUTION_DATE='2026-01-15T18:42:52.043822+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-15T18:42:52.043822+00:00'
+[2026-01-15T18:48:02.204+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-15T18:48:02.204+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'python /opt/***/scripts/train_automl.py']
+[2026-01-15T18:48:02.220+0000] {subprocess.py:86} INFO - Output:
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO -   File "/opt/***/scripts/train_automl.py", line 4, in <module>
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO -     from pycaret.regression import *  # ВАЖНО: импортируем regression
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/regression/__init__.py", line 1, in <module>
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO -     from pycaret.regression.functional import (
+[2026-01-15T18:48:05.841+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/regression/functional.py", line 10, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from pycaret.regression.oop import RegressionExperiment
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/regression/oop.py", line 23, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from pycaret.internal.pycaret_experiment.non_ts_supervised_experiment import (
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/internal/pycaret_experiment/non_ts_supervised_experiment.py", line 3, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from pycaret.internal.pycaret_experiment.supervised_experiment import (
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/internal/pycaret_experiment/supervised_experiment.py", line 57, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from pycaret.internal.pycaret_experiment.tabular_experiment import _TabularExperiment
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/internal/pycaret_experiment/tabular_experiment.py", line 29, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from pycaret.internal.memory import get_memory
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pycaret/internal/memory.py", line 25, in <module>
+[2026-01-15T18:48:05.842+0000] {subprocess.py:93} INFO -     from joblib.memory import (
+[2026-01-15T18:48:05.843+0000] {subprocess.py:93} INFO - ImportError: cannot import name '_format_load_msg' from 'joblib.memory' (/home/***/.local/lib/python3.8/site-packages/joblib/memory.py)
+[2026-01-15T18:48:06.388+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-01-15T18:48:06.403+0000] {taskinstance.py:1935} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-01-15T18:48:06.407+0000] {taskinstance.py:1398} INFO - Marking task as FAILED. dag_id=diamonds_drift_pipeline_v2, task_id=trigger_retraining, execution_date=20260115T184252, start_date=20260115T184802, end_date=20260115T184806
+[2026-01-15T18:48:06.423+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 16 for task trigger_retraining (Bash command failed. The command returned a non-zero exit code 1.; 321)
+[2026-01-15T18:48:06.451+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-01-15T18:48:06.474+0000] {taskinstance.py:2776} INFO - 0 downstream tasks scheduled from follow-on schedule check
